@@ -1,0 +1,8 @@
+{
+  "name": "Remix PT Bumi Arta Cemerlang",
+  "description": "Marine and Industrial Breakaway Couplings, Subsea Pipe Connectors, and Ship-to-Shore fluid transfer equipment \u0026 engineering services for refineries, oil companies, and fuel terminals.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -3,15 +3,14 @@ import { ArrowDownRight, FileText } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { COMPANY_INFO } from '../data/companyProfile';
 import { UI_COPY } from '../data/translations';
-import type { Language } from './LanguageSwitcher';
 import { APPLE_EASE } from './MotionPrimitives';
 
 const HERO_RIG_IMAGE = '/src/assets/images/hero_offshore_rig_1796721175709.jpg';
 
-export function HeroSection({ language }: { language: Language }) {
+export function HeroSection() {
   const [imgError, setImgError] = useState(false);
   const heroRef = useRef<HTMLElement>(null);
-  const t = UI_COPY[language].hero;
+  const t = UI_COPY.hero;
 
   const { scrollYProgress } = useScroll({
     target: heroRef,

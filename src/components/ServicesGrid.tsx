@@ -1,13 +1,12 @@
 import { motion } from 'motion/react';
 import { UI_COPY } from '../data/translations';
-import type { Language } from './LanguageSwitcher';
 import { APPLE_EASE, RevealBlock, StaggerGrid } from './MotionPrimitives';
 import { SectionBackdrop } from './SectionBackdrop';
 
 const SERVICES_BG_IMAGE = '/src/assets/images/bg_services_engineering_1796724363486.jpg';
 
-export function ServicesGrid({ language }: { language: Language }) {
-  const t = UI_COPY[language].services;
+export function ServicesGrid() {
+  const t = UI_COPY.services;
 
   return (
     <section

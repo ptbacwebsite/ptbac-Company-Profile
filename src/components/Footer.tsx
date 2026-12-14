@@ -1,19 +1,16 @@
 import { COMPANY_INFO } from '../data/companyProfile';
 import { UI_COPY } from '../data/translations';
 import { BrandLogo } from './BrandLogo';
-import { LanguageSwitcher, type Language } from './LanguageSwitcher';
 import { ThemeSwitcher, type ThemeMode } from './ThemeSwitcher';
 
 interface FooterProps {
   theme: ThemeMode;
   onThemeChange: (mode: ThemeMode) => void;
-  language: Language;
-  onLanguageChange: (lang: Language) => void;
 }
 
-export function Footer({ theme, onThemeChange, language, onLanguageChange }: FooterProps) {
-  const nav = UI_COPY[language].nav;
-  const foot = UI_COPY[language].footer;
+export function Footer({ theme, onThemeChange }: FooterProps) {
+  const nav = UI_COPY.nav;
+  const foot = UI_COPY.footer;
 
   return (
     <footer className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B111E] py-12">
@@ -65,7 +62,6 @@ export function Footer({ theme, onThemeChange, language, onLanguageChange }: Foo
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-            <LanguageSwitcher language={language} onChange={onLanguageChange} />
             <ThemeSwitcher theme={theme} onChange={onThemeChange} />
           </div>
         </div>

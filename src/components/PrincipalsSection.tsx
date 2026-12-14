@@ -2,19 +2,17 @@ import { ArrowUpRight, Filter } from 'lucide-react';
 import { motion } from 'motion/react';
 import { PRINCIPALS, type PrincipalId } from '../data/companyProfile';
 import { UI_COPY } from '../data/translations';
-import type { Language } from './LanguageSwitcher';
 import { APPLE_EASE, RevealBlock, StaggerGrid } from './MotionPrimitives';
 import { SectionBackdrop } from './SectionBackdrop';
 
 const PRINCIPALS_BG_IMAGE = '/src/assets/images/bg_principals_fpso_1796724363040.jpg';
 
 interface PrincipalsSectionProps {
-  language: Language;
   onFilterByPrincipal: (principalId: PrincipalId) => void;
 }
 
-export function PrincipalsSection({ language, onFilterByPrincipal }: PrincipalsSectionProps) {
-  const t = UI_COPY[language].principals;
+export function PrincipalsSection({ onFilterByPrincipal }: PrincipalsSectionProps) {
+  const t = UI_COPY.principals;
 
   return (
     <section

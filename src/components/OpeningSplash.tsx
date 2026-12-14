@@ -3,11 +3,9 @@ import { motion } from 'motion/react';
 import { COMPANY_INFO } from '../data/companyProfile';
 import { UI_COPY } from '../data/translations';
 import { BrandLogo } from './BrandLogo';
-import type { Language } from './LanguageSwitcher';
 import { APPLE_EASE } from './MotionPrimitives';
 
 interface OpeningSplashProps {
-  language: Language;
   onComplete: () => void;
 }
 
@@ -29,8 +27,8 @@ const WATER_DROPLETS = [
   { xOffset: 102, rise: -60, drift: 22, size: 'w-2 h-2', delay: 0.44, duration: 1.08 },
 ];
 
-export function OpeningSplash({ language, onComplete }: OpeningSplashProps) {
-  const t = UI_COPY[language].splash;
+export function OpeningSplash({ onComplete }: OpeningSplashProps) {
+  const t = UI_COPY.splash;
 
   useEffect(() => {
     if (

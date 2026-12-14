@@ -2,20 +2,17 @@ import { useEffect } from 'react';
 import { ExternalLink, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { PRINCIPALS, type EquipmentItem } from '../data/companyProfile';
-import { getEquipmentCopy, UI_COPY } from '../data/translations';
+import { UI_COPY } from '../data/translations';
 import { EquipmentVisual } from './EquipmentVisual';
-import type { Language } from './LanguageSwitcher';
 import { APPLE_EASE } from './MotionPrimitives';
 
 interface TechnicalDossierModalProps {
-  language: Language;
   item: EquipmentItem | null;
   onClose: () => void;
   onRequestQuote: (item: EquipmentItem) => void;
 }
 
 export function TechnicalDossierModal({
-  language,
   item,
   onClose,
   onRequestQuote,
@@ -39,13 +36,12 @@ export function TechnicalDossierModal({
     };
   }, [item, onClose]);
 
-  const t = UI_COPY[language].modal;
+  const t = UI_COPY.modal;
   const principal = item ? PRINCIPALS.find((p) => p.id === item.principalId) : undefined;
-  const copy = item ? getEquipmentCopy(item, language) : null;
 
   return (
     <AnimatePresence>
-      {item && copy && (
+      {item && (
         <motion.div
           key="dossier-backdrop"
           initial={{ opacity: 0 }}
@@ -77,13 +73,13 @@ export function TechnicalDossierModal({
                   <span aria-hidden="true">·</span>
                   <span>{item.principalName}</span>
                   <span aria-hidden="true">·</span>
-                  <span>{copy.applicationCategory}</span>
+                  <span>{item.applicationCategory}</span>
                 </div>
                 <h3
                   id="dossier-title"
                   className="mt-1.5 font-display text-xl sm:text-2xl font-bold text-[#0F294D] dark:text-slate-100"
                 >
-                  {copy.name}
+                  {item.name}
                 </h3>
               </div>
 
@@ -111,12 +107,12 @@ export function TechnicalDossierModal({
                   {t.overviewHeading}
                 </h4>
                 <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
-                  {copy.summary}
+                  {item.summary}
                 </p>
                 <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
                   {t.operatingEnv}{' '}
                   <span className="text-slate-700 dark:text-slate-200">
-                    {copy.operatingEnvironment}
+                    {item.operatingEnvironment}
                   </span>
                 </p>
               </div>
@@ -127,7 +123,7 @@ export function TechnicalDossierModal({
                   {t.techProfileHeading}
                 </h4>
                 <dl className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50 divide-y divide-slate-200 dark:divide-slate-800">
-                  {copy.specifications.map((spec) => (
+                  {item.specifications.map((spec) => (
                     <div key={spec.label} className="px-4 py-3">
                       <dt className="text-sm font-semibold text-[#0F294D] dark:text-slate-100">
                         {spec.label}
@@ -146,7 +142,7 @@ export function TechnicalDossierModal({
                   {t.advantagesHeading}
                 </h4>
                 <ul className="space-y-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-                  {copy.highlights.map((highlight) => {
+                  {item.highlights.map((highlight) => {
                     const colonIndex = highlight.indexOf(':');
                     const hasLabel = colonIndex > 0;
                     const label = hasLabel ? highlight.slice(0, colonIndex) : '';

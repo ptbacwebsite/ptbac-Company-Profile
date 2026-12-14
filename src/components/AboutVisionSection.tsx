@@ -1,13 +1,12 @@
 import { COMPANY_INFO } from '../data/companyProfile';
 import { UI_COPY } from '../data/translations';
-import type { Language } from './LanguageSwitcher';
 import { RevealBlock } from './MotionPrimitives';
 import { SectionBackdrop } from './SectionBackdrop';
 
 const ABOUT_BG_IMAGE = '/src/assets/images/bg_about_terminal_1796724362123.jpg';
 
-export function AboutVisionSection({ language }: { language: Language }) {
-  const t = UI_COPY[language].about;
+export function AboutVisionSection() {
+  const t = UI_COPY.about;
 
   return (
     <section

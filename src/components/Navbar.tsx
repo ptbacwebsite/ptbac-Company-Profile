@@ -9,10 +9,9 @@ import {
   type EquipmentItem,
   type PrincipalId,
 } from '../data/companyProfile';
-import { getEquipmentCopy, UI_COPY } from '../data/translations';
+import { UI_COPY } from '../data/translations';
 import { BrandLogo } from './BrandLogo';
 import type { ExperienceFilter } from './ExperienceSection';
-import { LanguageSwitcher, type Language } from './LanguageSwitcher';
 import { APPLE_EASE } from './MotionPrimitives';
 import { ThemeSwitcher, type ThemeMode } from './ThemeSwitcher';
 
@@ -21,8 +20,6 @@ type MenuKey = 'about' | 'services' | 'equipment' | 'principals' | 'experience';
 interface NavbarProps {
   theme: ThemeMode;
   onThemeChange: (mode: ThemeMode) => void;
-  language: Language;
-  onLanguageChange: (lang: Language) => void;
   onFilterByPrincipal: (principalId: PrincipalId | 'all') => void;
   onFilterBySearch: (query: string) => void;
   onFilterExperience: (filter: ExperienceFilter) => void;
@@ -41,8 +38,6 @@ const FEATURED_EQUIPMENT_IDS = [
 export function Navbar({
   theme,
   onThemeChange,
-  language,
-  onLanguageChange,
   onFilterByPrincipal,
   onFilterBySearch,
   onFilterExperience,
@@ -52,9 +47,9 @@ export function Navbar({
   const [activeMenu, setActiveMenu] = useState<MenuKey | null>(null);
   const closeTimerRef = useRef<number | null>(null);
 
-  const t = UI_COPY[language].nav;
-  const servicesList = UI_COPY[language].services.items;
-  const principalsCopy = UI_COPY[language].principals.items;
+  const t = UI_COPY.nav;
+  const servicesList = UI_COPY.services.items;
+  const principalsCopy = UI_COPY.principals.items;
 
   const navItems: { key: MenuKey; label: string; href: string }[] = [
     { key: 'about', label: t.about, href: '#about' },
@@ -183,11 +178,8 @@ export function Navbar({
             })}
           </nav>
 
-          {/* Header Utility & Primary Action: Language Switcher + Interface Theme Switcher + Contact Sales */}
+          {/* Header Utility & Primary Action: Interface Theme Switcher + Contact Sales */}
           <div className="flex items-center gap-2 lg:gap-2.5 shrink-0">
-            <div className="hidden sm:block">
-              <LanguageSwitcher language={language} onChange={onLanguageChange} />
-            </div>
 
             <div className="hidden sm:block">
               <ThemeSwitcher theme={theme} onChange={onThemeChange} compactOnTablet />
@@ -277,7 +269,7 @@ export function Navbar({
                           {t.mega.industriesTitle}
                         </p>
                         <ul className="space-y-2 text-sm text-slate-700 dark:text-slate-300">
-                          {UI_COPY[language].hero.sectors.map((sector) => (
+                          {UI_COPY.hero.sectors.map((sector) => (
                             <li key={sector}>{sector}</li>
                           ))}
                         </ul>
@@ -424,23 +416,20 @@ export function Navbar({
                           {t.mega.openDossierTitle}
                         </p>
                         <ul className="space-y-2 text-sm">
-                          {featuredProducts.map((product) => {
-                            const localized = getEquipmentCopy(product, language);
-                            return (
-                              <li key={product.id}>
-                                <button
-                                  type="button"
-                                  onClick={() => {
-                                    closeImmediately();
-                                    onSelectEquipment(product);
-                                  }}
-                                  className="text-slate-700 dark:text-slate-200 hover:text-[#0369A1] dark:hover:text-sky-400 font-medium transition-colors text-left"
-                                >
-                                  {localized.name}
-                                </button>
-                              </li>
-                            );
-                          })}
+                          {featuredProducts.map((product) => (
+                            <li key={product.id}>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  closeImmediately();
+                                  onSelectEquipment(product);
+                                }}
+                                className="text-slate-700 dark:text-slate-200 hover:text-[#0369A1] dark:hover:text-sky-400 font-medium transition-colors text-left"
+                              >
+                                {product.name}
+                              </button>
+                            </li>
+                          ))}
                         </ul>
                       </div>
 
@@ -658,19 +647,11 @@ export function Navbar({
         {/* Mobile Navigation Drawer */}
         {mobileOpen && (
           <div className="md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] px-4 py-4 space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-800 sm:hidden">
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                  {t.languageLabel}
-                </span>
-                <LanguageSwitcher language={language} onChange={onLanguageChange} />
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                  {t.themeLabel}
-                </span>
-                <ThemeSwitcher theme={theme} onChange={onThemeChange} />
-              </div>
+            <div className="flex items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-800 sm:hidden">
+              <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                {t.themeLabel}
+              </span>
+              <ThemeSwitcher theme={theme} onChange={onThemeChange} />
             </div>
 
             {navItems.map((link) => (

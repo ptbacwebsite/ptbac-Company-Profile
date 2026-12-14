@@ -6,7 +6,6 @@ import { ExperienceSection, type ExperienceFilter } from './components/Experienc
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
 import { InquiryFormSection } from './components/InquiryFormSection';
-import type { Language } from './components/LanguageSwitcher';
 import { Navbar } from './components/Navbar';
 import { OpeningSplash } from './components/OpeningSplash';
 import { PrincipalsSection } from './components/PrincipalsSection';
@@ -28,22 +27,8 @@ function getInitialTheme(): ThemeMode {
   }
 }
 
-function getInitialLanguage(): Language {
-  if (typeof window === 'undefined') return 'en';
-  try {
-    const saved = window.localStorage.getItem('bac-lang');
-    if (saved === 'en' || saved === 'id') {
-      return saved;
-    }
-    return 'en';
-  } catch {
-    return 'en';
-  }
-}
-
 export default function App() {
   const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
-  const [language, setLanguage] = useState<Language>(getInitialLanguage);
   const [activePrincipal, setActivePrincipal] = useState<PrincipalFilter>('all');
   const [experienceFilter, setExperienceFilter] = useState<ExperienceFilter>('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -67,15 +52,6 @@ export default function App() {
       // Ignore storage write errors in restricted browsing contexts
     }
   }, [theme]);
-
-  useEffect(() => {
-    document.documentElement.lang = language;
-    try {
-      window.localStorage.setItem('bac-lang', language);
-    } catch {
-      // Ignore storage write errors in restricted browsing contexts
-    }
-  }, [language]);
 
   const handleRequestQuote = () => {
     setSelectedEquipment(null);
@@ -106,17 +82,13 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <AnimatePresence>
-        {showOpening && (
-          <OpeningSplash language={language} onComplete={handleSplashComplete} />
-        )}
+        {showOpening && <OpeningSplash onComplete={handleSplashComplete} />}
       </AnimatePresence>
 
       <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-[#090E17] text-slate-900 dark:text-slate-100 transition-colors duration-150">
         <Navbar
           theme={theme}
           onThemeChange={setTheme}
-          language={language}
-          onLanguageChange={setLanguage}
           onFilterByPrincipal={handleJumpToPrincipal}
           onFilterBySearch={handleJumpToSearch}
           onFilterExperience={handleJumpToExperience}
@@ -124,35 +96,27 @@ export default function App() {
         />
 
         <main className="flex-1">
-          <HeroSection language={language} />
-          <AboutVisionSection language={language} />
-          <ServicesGrid language={language} />
+          <HeroSection />
+          <AboutVisionSection />
+          <ServicesGrid />
           <EquipmentGallery
-            language={language}
             activePrincipal={activePrincipal}
             onPrincipalChange={setActivePrincipal}
             searchQuery={searchQuery}
             onSearchChange={setSearchQuery}
             onSelectEquipment={setSelectedEquipment}
           />
-          <PrincipalsSection language={language} onFilterByPrincipal={handleJumpToPrincipal} />
+          <PrincipalsSection onFilterByPrincipal={handleJumpToPrincipal} />
           <ExperienceSection
-            language={language}
             activeFilter={experienceFilter}
             onFilterChange={setExperienceFilter}
           />
-          <InquiryFormSection language={language} />
+          <InquiryFormSection />
         </main>
 
-        <Footer
-          theme={theme}
-          onThemeChange={setTheme}
-          language={language}
-          onLanguageChange={setLanguage}
-        />
+        <Footer theme={theme} onThemeChange={setTheme} />
 
         <TechnicalDossierModal
-          language={language}
           item={selectedEquipment}
           onClose={() => setSelectedEquipment(null)}
           onRequestQuote={handleRequestQuote}

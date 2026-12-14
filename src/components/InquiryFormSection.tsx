@@ -2,15 +2,14 @@ import { useState } from 'react';
 import { Check, Copy, FileText, Mail, MapPin } from 'lucide-react';
 import { COMPANY_INFO } from '../data/companyProfile';
 import { UI_COPY } from '../data/translations';
-import type { Language } from './LanguageSwitcher';
 import { RevealBlock } from './MotionPrimitives';
 import { SectionBackdrop } from './SectionBackdrop';
 
 const SALES_BG_IMAGE = '/src/assets/images/bg_sales_engineering_1796827177022.jpg';
 
-export function InquiryFormSection({ language }: { language: Language }) {
+export function InquiryFormSection() {
   const [copied, setCopied] = useState(false);
-  const t = UI_COPY[language].contact;
+  const t = UI_COPY.contact;
 
   const handleCopyEmail = async () => {
     try {

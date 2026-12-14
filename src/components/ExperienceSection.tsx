@@ -6,7 +6,6 @@ import {
   type ClientSectorGroup,
 } from '../data/companyProfile';
 import { UI_COPY } from '../data/translations';
-import type { Language } from './LanguageSwitcher';
 import { APPLE_EASE, RevealBlock } from './MotionPrimitives';
 import { SectionBackdrop } from './SectionBackdrop';
 
@@ -15,7 +14,6 @@ const EXPERIENCE_BG_IMAGE = '/src/assets/images/bg_experience_refinery_179682717
 export type ExperienceFilter = 'all' | ClientSectorGroup;
 
 interface ExperienceSectionProps {
-  language: Language;
   activeFilter: ExperienceFilter;
   onFilterChange: (filter: ExperienceFilter) => void;
 }
@@ -24,12 +22,11 @@ const DEFAULT_VISIBLE_SITES = 5;
 const FEATURED_VISIBLE_SITES = 6;
 
 export function ExperienceSection({
-  language,
   activeFilter,
   onFilterChange,
 }: ExperienceSectionProps) {
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
-  const t = UI_COPY[language].experience;
+  const t = UI_COPY.experience;
 
   const filteredClients =
     activeFilter === 'all'

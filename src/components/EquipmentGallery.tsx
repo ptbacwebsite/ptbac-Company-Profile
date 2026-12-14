@@ -7,9 +7,8 @@ import {
   type EquipmentItem,
   type PrincipalId,
 } from '../data/companyProfile';
-import { getEquipmentCopy, UI_COPY } from '../data/translations';
+import { UI_COPY } from '../data/translations';
 import { EquipmentVisual } from './EquipmentVisual';
-import type { Language } from './LanguageSwitcher';
 import { APPLE_EASE, RevealBlock } from './MotionPrimitives';
 import { SectionBackdrop } from './SectionBackdrop';
 
@@ -18,7 +17,6 @@ const EQUIPMENT_BG_IMAGE = '/src/assets/images/bg_equipment_subsea_1796724361656
 export type PrincipalFilter = 'all' | PrincipalId;
 
 interface EquipmentGalleryProps {
-  language: Language;
   activePrincipal: PrincipalFilter;
   onPrincipalChange: (filter: PrincipalFilter) => void;
   searchQuery: string;
@@ -27,14 +25,13 @@ interface EquipmentGalleryProps {
 }
 
 export function EquipmentGallery({
-  language,
   activePrincipal,
   onPrincipalChange,
   searchQuery,
   onSearchChange,
   onSelectEquipment,
 }: EquipmentGalleryProps) {
-  const t = UI_COPY[language].gallery;
+  const t = UI_COPY.gallery;
 
   const filterTabs: { id: PrincipalFilter; label: string }[] = useMemo(
     () => [
@@ -54,18 +51,13 @@ export function EquipmentGallery({
         activePrincipal === 'all' || item.principalId === activePrincipal;
       if (!matchesPrincipal) return false;
       if (!query) return true;
-      const localized = getEquipmentCopy(item, 'id');
       return (
         item.name.toLowerCase().includes(query) ||
-        localized.name.toLowerCase().includes(query) ||
         item.principalName.toLowerCase().includes(query) ||
         item.applicationCategory.toLowerCase().includes(query) ||
-        localized.applicationCategory.toLowerCase().includes(query) ||
         item.mediaSuitability.toLowerCase().includes(query) ||
-        localized.mediaSuitability.toLowerCase().includes(query) ||
         item.code.toLowerCase().includes(query) ||
-        item.summary.toLowerCase().includes(query) ||
-        localized.summary.toLowerCase().includes(query)
+        item.summary.toLowerCase().includes(query)
       );
     });
   }, [activePrincipal, searchQuery]);
@@ -210,60 +202,57 @@ export function EquipmentGallery({
         ) : (
           <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             <AnimatePresence mode="popLayout">
-              {filteredItems.map((item) => {
-                const copy = getEquipmentCopy(item, language);
-                return (
-                  <motion.button
-                    layout
-                    key={item.id}
-                    type="button"
-                    initial={{ opacity: 0, scale: 0.96, y: 14 }}
-                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.95 }}
-                    whileHover={{ y: -4 }}
-                    whileTap={{ scale: 0.99 }}
-                    transition={{ duration: 0.28, ease: APPLE_EASE }}
-                    onClick={() => onSelectEquipment(item)}
-                    className="group text-left rounded-xl bg-white/95 dark:bg-[#111827]/92 backdrop-blur-xs border border-slate-200 dark:border-slate-800 hover:border-sky-600/60 dark:hover:border-sky-400/60 transition-colors duration-150 overflow-hidden flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 dark:focus-visible:ring-sky-400"
-                  >
-                    <EquipmentVisual
-                      item={item}
-                      className="aspect-[4/3] w-full border-b border-slate-200 dark:border-slate-800"
-                      imageClassName="transition-transform duration-300 group-hover:scale-[1.03]"
-                    />
+              {filteredItems.map((item) => (
+                <motion.button
+                  layout
+                  key={item.id}
+                  type="button"
+                  initial={{ opacity: 0, scale: 0.96, y: 14 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  whileHover={{ y: -4 }}
+                  whileTap={{ scale: 0.99 }}
+                  transition={{ duration: 0.28, ease: APPLE_EASE }}
+                  onClick={() => onSelectEquipment(item)}
+                  className="group text-left rounded-xl bg-white/95 dark:bg-[#111827]/92 backdrop-blur-xs border border-slate-200 dark:border-slate-800 hover:border-sky-600/60 dark:hover:border-sky-400/60 transition-colors duration-150 overflow-hidden flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 dark:focus-visible:ring-sky-400"
+                >
+                  <EquipmentVisual
+                    item={item}
+                    className="aspect-[4/3] w-full border-b border-slate-200 dark:border-slate-800"
+                    imageClassName="transition-transform duration-300 group-hover:scale-[1.03]"
+                  />
 
-                    <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between w-full">
-                      <div>
-                        <div className="flex items-center flex-wrap gap-x-2 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
-                          <span className="font-mono tabular-nums text-sky-700 dark:text-sky-400 font-medium">
-                            {item.code}
-                          </span>
-                          <span aria-hidden="true">·</span>
-                          <span>{item.principalName}</span>
-                        </div>
-
-                        <h3 className="mt-2 font-display text-lg font-semibold text-[#0F294D] dark:text-slate-100 group-hover:text-[#0369A1] dark:group-hover:text-sky-400 transition-colors">
-                          {copy.name}
-                        </h3>
-
-                        <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">
-                          {copy.summary}
-                        </p>
+                  <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between w-full">
+                    <div>
+                      <div className="flex items-center flex-wrap gap-x-2 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
+                        <span className="font-mono tabular-nums text-sky-700 dark:text-sky-400 font-medium">
+                          {item.code}
+                        </span>
+                        <span aria-hidden="true">·</span>
+                        <span>{item.principalName}</span>
                       </div>
 
-                      <div className="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 w-full">
-                        <span className="text-xs text-slate-500 dark:text-slate-400 truncate">
-                          {copy.mediaSuitability}
-                        </span>
-                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#0369A1] dark:text-sky-400 whitespace-nowrap shrink-0">
-                          <span>{t.cardCta}</span>
-                          <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                        </span>
-                      </div>
+                      <h3 className="mt-2 font-display text-lg font-semibold text-[#0F294D] dark:text-slate-100 group-hover:text-[#0369A1] dark:group-hover:text-sky-400 transition-colors">
+                        {item.name}
+                      </h3>
+
+                      <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">
+                        {item.summary}
+                      </p>
                     </div>
-                  </motion.button>
-                );
-              })}
+
+                    <div className="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 w-full">
+                      <span className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                        {item.mediaSuitability}
+                      </span>
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#0369A1] dark:text-sky-400 whitespace-nowrap shrink-0">
+                        <span>{t.cardCta}</span>
+                        <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </span>
+                    </div>
+                  </div>
+                </motion.button>
+              ))}
             </AnimatePresence>
           </motion.div>
         )}
